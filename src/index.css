@@ -1,0 +1,167 @@
+/**
+ * Font License Notices:
+ * - Pacifico (Regular 400): Copyright (c) 2011-2016, Vernon Adams, Jacques Le Bailly,
+ *   Botjo Nikoltchev, Ani Petrova. Licensed under the SIL Open Font License, Version 1.1.
+ * - Space Grotesk: Copyright (c) 2018, Florian Karsten.
+ *   Licensed under the SIL Open Font License, Version 1.1.
+ * - Manrope: Copyright (c) 2018, Mikhail Sharanda.
+ *   Licensed under the SIL Open Font License, Version 1.1.
+ */
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #F7F7F8;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EFEFF2;
+    --text-main: #17181B;
+    --text-secondary: #4A4D55;
+    --text-muted: #686C77;
+    --primary-blue: #0066DD;
+    --primary-blue-hover: #0052B5;
+    --link-color: #005AC4;
+    --border-hairline: rgba(23, 24, 27, 0.09);
+    --border-strong: rgba(23, 24, 27, 0.16);
+    /* Shared Liquid Glass tokens */
+    --glass-nav-bg: rgba(255, 255, 255, 0.86);
+    --glass-menu-bg: rgba(255, 255, 255, 0.95);
+    --glass-fallback-bg: #FFFFFF;
+    --glass-border: rgba(23, 24, 27, 0.1);
+    --glass-shadow: 0 8px 28px -6px rgba(23, 24, 27, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    --glass-menu-shadow: 0 12px 32px -8px rgba(23, 24, 27, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+    --glass-nav-blur: 26px;
+    --glass-menu-blur: 20px;
+    --glass-saturate: 140%;
+  }
+
+  .dark {
+    --bg-canvas: #101113;
+    --bg-surface: #1A1B1E;
+    --bg-subtle: #222429;
+    --text-main: #F5F5F7;
+    --text-secondary: #B9BDC7;
+    --text-muted: #8E93A0;
+    --primary-blue: #0A84FF;
+    --primary-blue-hover: #3399FF;
+    --link-color: #64AAFF;
+    --border-hairline: rgba(245, 245, 247, 0.1);
+    --border-strong: rgba(245, 245, 247, 0.18);
+    /* Shared Liquid Glass tokens */
+    --glass-nav-bg: rgba(24, 25, 28, 0.86);
+    --glass-menu-bg: rgba(24, 25, 28, 0.95);
+    --glass-fallback-bg: #18191C;
+    --glass-border: rgba(245, 245, 247, 0.12);
+    --glass-shadow: 0 10px 32px -6px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    --glass-menu-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  html {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    text-wrap: balance;
+  }
+
+  /* Respect reduced motion across all smooth scroll & transitions */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Wordmark specification:
+   - Pacifico Regular 400 exclusively for the Yillee wordmark
+   - Monochrome, natural script spacing, enough line-height to avoid clipping
+   - No synthetic bold, glow, outline, or gradient
+*/
+.yillee-wordmark {
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: 1.45;
+  padding-top: 0.08em;
+  padding-bottom: 0.08em;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+  font-synthesis: none;
+  display: inline-block;
+}
+
+.font-heading {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.font-body {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Selective Apple-inspired Liquid Glass with opaque fallback */
+.liquid-glass,
+.liquid-glass-menu {
+  background-color: var(--glass-fallback-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.liquid-glass {
+  box-shadow: var(--glass-shadow);
+}
+
+.liquid-glass-menu {
+  box-shadow: var(--glass-menu-shadow);
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .liquid-glass {
+    background-color: var(--glass-nav-bg);
+    -webkit-backdrop-filter: blur(var(--glass-nav-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-nav-blur)) saturate(var(--glass-saturate));
+  }
+
+  .liquid-glass-menu {
+    background-color: var(--glass-menu-bg);
+    -webkit-backdrop-filter: blur(var(--glass-menu-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-menu-blur)) saturate(var(--glass-saturate));
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass-menu {
+    background-color: var(--glass-fallback-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Accessible focus ring */
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}

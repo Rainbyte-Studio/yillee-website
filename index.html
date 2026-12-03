@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yillee — CRM for Web Studios &amp; Agencies</title>
+    <meta
+      name="description"
+      content="Bring your quotes, projects, digital assets, recurring services, operational billing, and client support requests together in one workspace."
+    />
+    <link rel="canonical" href="https://yillee.com" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#F7F7F8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101113" media="(prefers-color-scheme: dark)" />
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yillee" />
+    <meta property="og:url" content="https://yillee.com" />
+    <meta property="og:title" content="Yillee — CRM for Web Studios &amp; Agencies" />
+    <meta
+      property="og:description"
+      content="Bring your quotes, projects, digital assets, recurring services, operational billing, and client support requests together in one workspace."
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X Metadata -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Yillee — CRM for Web Studios &amp; Agencies" />
+    <meta
+      name="twitter:description"
+      content="Bring your quotes, projects, digital assets, recurring services, operational billing, and client support requests together in one workspace."
+    />
+
+    <!--
+      Font License Notices:
+      - Pacifico (Regular 400): Designed by Vernon Adams, Jacques Le Bailly, Botjo Nikoltchev, Ani Petrova. Licensed under the SIL Open Font License, Version 1.1 (https://scripts.sil.org/OFL).
+      - Space Grotesk: Designed by Florian Karsten (https://floriankarsten.com). Licensed under the SIL Open Font License, Version 1.1 (https://scripts.sil.org/OFL).
+      - Manrope: Designed by Mikhail Sharanda. Licensed under the SIL Open Font License, Version 1.1 (https://scripts.sil.org/OFL).
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Pacifico&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (Schema.org SoftwareApplication) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Yillee",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://yillee.com",
+        "description": "CRM and studio management application for freelancers, web studios, and small digital agencies to manage clients, quotes, projects, digital assets, recurring services, operational billing, and client support requests.",
+        "creator": {
+          "@type": "Organization",
+          "name": "Rainbyte Studio",
+          "email": "help@rainbyte.studio",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "GR"
+          }
+        }
+      }
+    </script>
+
+    <!-- Prevent incorrect-theme flash before first paint -->
+    <script>
+      (function () {
+        try {
+          var storageKey = 'yillee-theme-preference';
+          var saved = localStorage.getItem(storageKey);
+          var mode = saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolvedDark = mode === 'dark' || (mode === 'system' && prefersDark);
+          var root = document.documentElement;
+          if (resolvedDark) {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+          root.setAttribute('data-theme-mode', mode);
+        } catch (e) {
+          // Fallback to default system behavior if localStorage is unavailable
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F7F7F8] text-[#17181B] dark:bg-[#101113] dark:text-[#F5F5F7] antialiased selection:bg-[#0066DD]/15 selection:text-[#0066DD] dark:selection:bg-[#0A84FF]/25 dark:selection:text-[#64AAFF]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

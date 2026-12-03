@@ -1,0 +1,8 @@
+{
+  "name": "Yillee — CRM for Web Studios & Agencies",
+  "description": "Marketing website for Yillee by Rainbyte Studio. Keep client work, quotes, projects, digital assets, recurring services, operational billing, and client support requests organized in one workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
