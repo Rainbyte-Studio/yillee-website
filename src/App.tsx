@@ -29,7 +29,7 @@ export default function App() {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
-              {/* Restrained Beta / Early Access Kicker (unboxed clean typography) */}
+              {/* Restrained Private Beta Kicker (unboxed clean typography) */}
               <p className="text-xs sm:text-sm font-semibold text-[#0066DD] dark:text-[#64AAFF] tracking-tight">
                 {content.hero.betaKicker}
               </p>
@@ -224,7 +224,7 @@ export default function App() {
         {/* Client Portal Section */}
         <ClientPortalSection content={content} />
 
-        {/* Early Access Section */}
+        {/* Private Beta / Waitlist Section */}
         <EarlyAccessSection content={content} />
 
         {/* FAQ Section */}

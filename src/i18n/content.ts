@@ -34,6 +34,8 @@ export interface SiteContent {
     country: string;
     contactEmail: string;
     crmSignInUrl: string;
+    /** Where "Join the waitlist" sends people: the app's own sign-up. */
+    waitlistSignUpUrl: string;
     supportUrl: string;
     privacyUrl: string;
     termsUrl: string;
@@ -148,16 +150,11 @@ export interface SiteContent {
     heading: string;
     supportingText: string;
     primaryCta: string;
-    mailtoSubject: string;
-    mailtoBodyTemplate: string;
-    emailClientNotice: string;
-    directEmailLabel: string;
-    copyEmailButton: string;
-    copiedEmailConfirmation: string;
-    copyTemplateButton: string;
-    copiedTemplateConfirmation: string;
-    suggestedFieldsHeading: string;
-    suggestedFields: string[];
+    ctaNotice: string;
+    stepsHeading: string;
+    steps: { title: string; description: string }[];
+    invitedNote: string;
+    questionsLabel: string;
   };
   faq: {
     eyebrow: string;
@@ -183,13 +180,6 @@ export interface SiteContent {
   };
 }
 
-const earlyAccessBodyLines = [
-  'Name: ',
-  'Studio or company: ',
-  'What kind of work do you do? ',
-  'What would you like Yillee to help you manage? ',
-].join('\n\n');
-
 export const enContent: SiteContent = {
   meta: {
     productName: 'Yillee',
@@ -197,10 +187,11 @@ export const enContent: SiteContent = {
     country: 'Greece',
     contactEmail: 'help@rainbyte.studio',
     crmSignInUrl: 'https://app.yillee.com',
+    waitlistSignUpUrl: 'https://app.yillee.com',
     supportUrl: 'https://app.yillee.com/support',
     privacyUrl: 'https://app.yillee.com/privacy',
     termsUrl: 'https://app.yillee.com/terms',
-    betaNotice: 'Yillee is in active beta development. Early-access functionality may evolve.',
+    betaNotice: 'Yillee is in private beta. Access opens through a waitlist, and functionality may evolve.',
     legalDraftNotice: 'Legal documents linked below are currently in beta draft status.',
   },
   nav: {
@@ -211,7 +202,7 @@ export const enContent: SiteContent = {
     clientPortal: 'Client portal',
     faq: 'FAQ',
     signIn: 'Sign in',
-    requestEarlyAccess: 'Request early access',
+    requestEarlyAccess: 'Join the waitlist',
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
     themeLabel: 'Appearance',
@@ -220,11 +211,11 @@ export const enContent: SiteContent = {
     themeSystem: 'System',
   },
   hero: {
-    betaKicker: 'Early Access Beta · For Freelancers, Web Studios & Small Digital Agencies',
+    betaKicker: 'Private Beta · For Freelancers, Web Studios & Small Digital Agencies',
     heading: 'Your studio. Every client, project, and renewal.',
     supportingCopy:
       'Bring your quotes, projects, digital assets, recurring services, operational billing, and client support requests together in one workspace.',
-    primaryCta: 'Request early access',
+    primaryCta: 'Join the waitlist',
     secondaryCta: 'Explore the features',
     scopeSummaryLabel: 'Core workspace domains',
     scopePillars: [
@@ -299,7 +290,7 @@ export const enContent: SiteContent = {
     heading: 'Structured around the real lifecycle of studio client relationships.',
     intro:
       'From the first commercial offer to ongoing hosting and maintenance records, every item in Yillee links back to the client and digital asset it serves.',
-    betaStatement: 'Yillee is in active beta development. Early-access functionality may evolve.',
+    betaStatement: 'Yillee is in private beta. Access opens through a waitlist, and functionality may evolve.',
     sections: {
       clientsAssets: {
         index: '01',
@@ -456,27 +447,31 @@ export const enContent: SiteContent = {
     ],
   },
   earlyAccess: {
-    eyebrow: 'Early access',
+    eyebrow: 'Private beta',
     heading: 'Built for the way your studio works.',
     supportingText:
-      'Yillee is currently in Beta. If you run a freelance practice, web studio, or small digital agency and want a cleaner way to organize clients, projects, renewals, and support requests, contact Rainbyte Studio to request early access.',
-    primaryCta: 'Request early access',
-    mailtoSubject: 'Yillee — Early access request',
-    mailtoBodyTemplate: earlyAccessBodyLines,
-    emailClientNotice:
-      'Clicking “Request early access” opens your default email application addressed to help@rainbyte.studio with a pre-filled subject and suggested outline. No request is submitted or saved automatically by this website.',
-    directEmailLabel: 'Prefer to write directly from webmail?',
-    copyEmailButton: 'Copy email address',
-    copiedEmailConfirmation: 'Copied help@rainbyte.studio',
-    copyTemplateButton: 'Copy suggested outline',
-    copiedTemplateConfirmation: 'Copied outline to clipboard',
-    suggestedFieldsHeading: 'Suggested details to include in your email',
-    suggestedFields: [
-      'Name:',
-      'Studio or company:',
-      'What kind of work do you do?',
-      'What would you like Yillee to help you manage?',
+      'Yillee is currently in private beta. If you run a freelance practice, web studio, or small digital agency and want a cleaner way to organize clients, projects, renewals, and support requests, join the waitlist.',
+    primaryCta: 'Join the waitlist',
+    ctaNotice:
+      'Opens app.yillee.com in a new tab. Choose “Sign up” to create your account. No request is submitted or saved by this website.',
+    stepsHeading: 'How the waitlist works',
+    steps: [
+      {
+        title: 'Create your account',
+        description: 'Sign up at app.yillee.com with your email address.',
+      },
+      {
+        title: 'Request access',
+        description: 'During setup, tell us a little about your studio and request access.',
+      },
+      {
+        title: 'Get approved',
+        description: 'We review requests in small batches and open your workspace once approved.',
+      },
     ],
+    invitedNote:
+      'Invited by a studio as a team member or client? Use the invitation link you received. You can join right away.',
+    questionsLabel: 'Questions? Email',
   },
   faq: {
     eyebrow: 'Frequently asked questions',
@@ -520,13 +515,13 @@ export const enContent: SiteContent = {
         id: 'faq-availability',
         question: 'Is Yillee available now?',
         answer:
-          'Yillee is currently in Beta and under active development. Public self-service registration is not open during Beta; early access is provided by request for freelancers, studios, and small agencies while functionality continues to evolve.',
+          'Yillee is currently in private beta and under active development. Access opens through a waitlist: freelancers, studios, and small agencies can create an account and request access, and workspaces are opened in small batches while functionality continues to evolve.',
       },
       {
         id: 'faq-request-early-access',
-        question: 'How do I request early access?',
+        question: 'How do I join the waitlist?',
         answer:
-          'You can request early access by emailing Rainbyte Studio at help@rainbyte.studio with your name, studio or company, the type of work you do, and what you would like Yillee to help you manage.',
+          'Create an account at app.yillee.com, then request access during setup. We review requests and open your workspace once approved. Team members and clients invited by a studio can join right away through their invitation link. For questions, email help@rainbyte.studio.',
       },
     ],
   },
@@ -552,10 +547,4 @@ export const translations: Record<SupportedLocale, SiteContent> = {
 
 export function getContent(locale: SupportedLocale = 'en'): SiteContent {
   return translations[locale];
-}
-
-export function buildEarlyAccessMailto(content: SiteContent): string {
-  const subject = encodeURIComponent(content.earlyAccess.mailtoSubject);
-  const body = encodeURIComponent(content.earlyAccess.mailtoBodyTemplate);
-  return `mailto:${content.meta.contactEmail}?subject=${subject}&body=${body}`;
 }
